@@ -55,14 +55,21 @@ We now use our basic workflow on PerspecitveSuite and will finish the new
 feature when this final commit is merged to PerspectiveSuite/master. At that
 point any `git clone --recursive` of PerspecitveSuite will see the new feature.
 
-The final step is for other developers to pull in the new changes. This is done
-in three steps from `PerspectiveSuite/`.
-
-1. Do a pull of origin master from `PerspectiveSuite/`
-1. Get any submodule meta data change for instance changes to urls
-1. 
+The final step is for other developers to pull, synchronize and update the repo and all submodules with:
+```
+$ ./gradlew ssync
+```
+What `ssync` does is:
 ```
 $ git pull origin master                     # Pull origin master from `PerspectiveSuite/`
 $ git submodule symc --recursive             # Sync any meta data changes to .git/modules
 $ git submodule update --init --recursive    # Update to latest version of all submodules
+```
+You can also add the above as an alias to the global configuration with:
+```
+$ git config --global alias.ssync '!git pull origin master && git submodule sync --recursive && git submodule update --init --recursive'
+```
+And then the command it will be:
+```
+git ssync
 ```
