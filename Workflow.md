@@ -1,6 +1,6 @@
 PerspectiveSutie is composed of this repo and a set of submodules,
 therefore the workflow is somewhat different from projects that
-don't use submodules. One or more of this following to get a better
+don't use submodules. Check out the links below to get a better
 understanding of submodules:
 
 * [Git Tools - Submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
@@ -16,14 +16,15 @@ process.
 
 When the pull request is approved, then a person with write access to the repo
 uses the github `Rebase and Merge` button to merge the change into master and
-delete the development branch. The goal is that each commit on master runs and
-passes all testable and that the history is linear.
+delete the development branch. The goal is that each commit on master compiles,
+passes all tests, and runs on all applicable devices, while ensuring the git
+history is clean and linear.
 
-One of the nice things about using submodules is that the above workflow can be
-done within the PerspectiveSutie itself. From a PerspectiveSuite checkout simply
+One of the nice things about using submodules is that the above workflow can all
+be done within the PerspectiveSutie itself. From a PerspectiveSuite checkout simply
 `cd <submodule>` and follow the basic workflow above.
 
-After a submodule fix/feature is approvied and merged into the submodule's master
+After a submodule fix/feature is approved and merged into the submodule's master
 branch it will still not be part of PerspectiveSuite. Any user that invokes
 `git clone --recursive https://github.com/AletheiaWareLLC/PerspectiveSuite.git` will
 **NOT** get see changes. This is actually great news because a particular change
@@ -35,7 +36,7 @@ branch for PerspectiveSuite. The name of this branch is usually the same name
 as used in the submodules, but that is convention only. To test the changes to
 submodule(s) and PerspectiveSuite you need to create a commit with not only any
 changes to PerspectiveSuite itself but also any changes to the special commits that
-point to the associated commit in the submodules defined by it SHA-1.
+point to the associated commit in the submodules defined by its SHA-1.
 
 For example, below the current directory is PerspecitveSuite and we're on
 the `add-feature` branch. We've have new commits on submodule `JavaCommon (new commits)`
@@ -57,19 +58,19 @@ point any `git clone --recursive` of PerspecitveSuite will see the new feature.
 
 The final step is for other developers to pull, synchronize and update the repo and all submodules with:
 ```
-$ ./gradlew ssync
+$ ./gradlew sync
 ```
-What `ssync` does is:
+What `sync` does is:
 ```
 $ git pull origin master                     # Pull origin master from `PerspectiveSuite/`
-$ git submodule symc --recursive             # Sync any meta data changes to .git/modules
+$ git submodule sync --recursive             # Sync any meta data changes to .git/modules
 $ git submodule update --init --recursive    # Update to latest version of all submodules
 ```
 You can also add the above as an alias to the global configuration with:
 ```
-$ git config --global alias.ssync '!git pull origin master && git submodule sync --recursive && git submodule update --init --recursive'
+$ git config --global alias.sync '!git pull origin master && git submodule sync --recursive && git submodule update --init --recursive'
 ```
 And then the command it will be:
 ```
-git ssync
+git sync
 ```
